@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: email-service
+  datasource:
+    url: ${EMAIL_DB_URL:jdbc:h2:file:./data/email-db;AUTO_SERVER=TRUE}
+    driver-class-name: org.h2.Driver
+    username: ${EMAIL_DB_USERNAME:sa}
+    password: ${EMAIL_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:rabbitmq}
+    password: ${RABBITMQ_PASSWORD:rabbitmq}
+
+app:
+  rabbitmq:
+    exchange: ${REGISTRATION_EXCHANGE:registration.events.exchange}
+    queue: ${EMAIL_QUEUE:email.registration.queue}
+    dlx: ${REGISTRATION_DLX:registration.dlx}
+    dlq: ${EMAIL_DLQ:email.registration.dlq}
+    retry:
+      max-attempts: ${EMAIL_RETRY_MAX_ATTEMPTS:3}
+      backoff-ms: ${EMAIL_RETRY_BACKOFF_MS:500}
+
+logging:
+  level:
+    com.university.email: INFO
