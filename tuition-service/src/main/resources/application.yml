@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: tuition-service
+  datasource:
+    url: ${TUITION_DB_URL:jdbc:h2:file:./data/tuition-db;AUTO_SERVER=TRUE}
+    driver-class-name: org.h2.Driver
+    username: ${TUITION_DB_USERNAME:sa}
+    password: ${TUITION_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:rabbitmq}
+    password: ${RABBITMQ_PASSWORD:rabbitmq}
+
+app:
+  tuition:
+    price-per-credit: ${TUITION_PRICE_PER_CREDIT:500000}
+    currency: ${TUITION_CURRENCY:VND}
+  rabbitmq:
+    exchange: ${REGISTRATION_EXCHANGE:registration.events.exchange}
+    queue: ${TUITION_QUEUE:tuition.registration.queue}
+    dlx: ${REGISTRATION_DLX:registration.dlx}
+    dlq: ${TUITION_DLQ:tuition.registration.dlq}
+    retry:
+      max-attempts: ${TUITION_RETRY_MAX_ATTEMPTS:3}
+      backoff-ms: ${TUITION_RETRY_BACKOFF_MS:500}
+
+logging:
+  level:
+    com.university.tuition: INFO
