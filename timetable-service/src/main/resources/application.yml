@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: timetable-service
+  datasource:
+    url: ${TIMETABLE_DB_URL:jdbc:h2:file:./data/timetable-db;AUTO_SERVER=TRUE}
+    driver-class-name: org.h2.Driver
+    username: ${TIMETABLE_DB_USERNAME:sa}
+    password: ${TIMETABLE_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:rabbitmq}
+    password: ${RABBITMQ_PASSWORD:rabbitmq}
+
+app:
+  rabbitmq:
+    exchange: ${REGISTRATION_EXCHANGE:registration.events.exchange}
+    queue: ${TIMETABLE_QUEUE:timetable.registration.queue}
+    dlx: ${REGISTRATION_DLX:registration.dlx}
+    dlq: ${TIMETABLE_DLQ:timetable.registration.dlq}
+    retry:
+      max-attempts: ${TIMETABLE_RETRY_MAX_ATTEMPTS:3}
+      backoff-ms: ${TIMETABLE_RETRY_BACKOFF_MS:500}
+
+logging:
+  level:
+    com.university.timetable: INFO
