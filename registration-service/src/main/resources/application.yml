@@ -1,0 +1,33 @@
+server:
+  port: ${REGISTRATION_SERVICE_PORT:8081}
+
+spring:
+  application:
+    name: registration-service
+  datasource:
+    url: ${REGISTRATION_DB_URL:jdbc:h2:file:./data/registration-db;AUTO_SERVER=TRUE}
+    driver-class-name: org.h2.Driver
+    username: ${REGISTRATION_DB_USERNAME:sa}
+    password: ${REGISTRATION_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:rabbitmq}
+    password: ${RABBITMQ_PASSWORD:rabbitmq}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+
+app:
+  rabbitmq:
+    exchange: ${REGISTRATION_EXCHANGE:registration.events.exchange}
+    confirm-timeout-seconds: ${RABBITMQ_CONFIRM_TIMEOUT_SECONDS:5}
+
+logging:
+  level:
+    com.university.registration: INFO
